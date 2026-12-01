@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Digit Dash · Diamond Hands Development</title>
+  <meta name="description" content="Digit Dash: a rapid-fire math arcade from Kindergarten to Calculus. Beat the clock, build combos and earn Classroom Credits.">
+  <meta name="theme-color" content="#0d0a24">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-theme="neon">
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- Home -->
+  <section class="screen" data-screen="home">
+    <header class="top">
+      <div class="logo"><span class="logo__bolt" aria-hidden="true">⚡</span><h1>Digit <b>Dash</b></h1></div>
+      <div class="top__right">
+        <span class="coins" title="Dash Coins"><span aria-hidden="true">🪙</span><b data-coins>0</b></span>
+        <button type="button" class="icon-btn" data-mute></button>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="player">
+        <div class="player__lvl"><span>Level</span><b data-level>1</b></div>
+        <div class="player__xp"><div class="bar"><span data-xpbar></span></div><p data-xptext></p></div>
+      </div>
+
+      <h2 class="h">1 · Pick your grade</h2>
+      <div data-grades></div>
+
+      <h2 class="h">2 · Pick a mode</h2>
+      <div class="modes">
+        <button type="button" class="mode" data-mode="sprint">
+          <span class="mode__icon">⏱️</span><b>Sprint</b><span>60 seconds. Answer as many as you can. Wrong answers cost 3 seconds.</span>
+        </button>
+        <button type="button" class="mode" data-mode="survival">
+          <span class="mode__icon">❤️</span><b>Survival</b><span>Three lives. The clock per problem shrinks as your streak grows.</span>
+        </button>
+        <button type="button" class="mode mode--daily" data-mode="daily">
+          <span class="mode__icon">📅</span><b>Daily Dash</b><span data-daily-text>Today's 60-second set. Same problems for everyone at your grade.</span>
+        </button>
+        <button type="button" class="mode" data-mode="practice">
+          <span class="mode__icon">🧘</span><b>Practice</b><span>No clock, no pressure. Doesn't earn credits or coins.</span>
+        </button>
+      </div>
+
+      <div class="links">
+        <button type="button" class="pill-btn" data-go="shop">🎨 Themes</button>
+        <button type="button" class="pill-btn" data-go="badges">🏅 Badges <span data-badge-count></span></button>
+        <button type="button" class="pill-btn" data-go="bests">🏆 Bests</button>
+      </div>
+
+      <div class="classroom" data-classroom></div>
+      <p class="foot">A <a href="https://diamondhands89.github.io/Diamond-Hub/" target="_blank" rel="noopener">Diamond Hands</a> learning game · Progress saves in this browser.</p>
+    </div>
+  </section>
+
+  <!-- Play -->
+  <section class="screen play" data-screen="play" hidden>
+    <div class="hud">
+      <button type="button" class="icon-btn" data-quit aria-label="End round">✕</button>
+      <div class="hud__stat"><span>Score</span><b data-score>0</b></div>
+      <div class="hud__combo" data-combo-wrap><span class="flame" aria-hidden="true">🔥</span><b data-combo>×1</b></div>
+      <div class="hud__stat hud__stat--right"><span data-clock-label>Time</span><b data-clock>60</b></div>
+    </div>
+    <div class="timer"><span data-timer></span></div>
+    <div class="lives" data-lives hidden></div>
+
+    <div class="stage">
+      <p class="stage__topic" data-topic></p>
+      <div class="problem" data-problem aria-live="polite"></div>
+      <div class="entry" data-entry><span data-input></span><span class="caret"></span></div>
+      <div class="pop" data-pop aria-hidden="true"></div>
+    </div>
+
+    <div class="answers" data-answers></div>
+    <div class="keypad" data-keypad></div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen" data-screen="results" hidden>
+    <div class="wrap">
+      <h2 class="results__title" data-res-title>Round over!</h2>
+      <p class="results__sub" data-res-sub></p>
+      <div class="results__score"><span>Score</span><b data-res-score>0</b><em data-res-best></em></div>
+      <div class="results__grid">
+        <div><b data-res-acc></b><span>accuracy</span></div>
+        <div><b data-res-right></b><span>correct</span></div>
+        <div><b data-res-combo></b><span>best combo</span></div>
+      </div>
+      <div class="earn">
+        <div class="earn__row earn__row--credits"><span>◆ Classroom Credits</span><b data-res-credits>0</b></div>
+        <div class="earn__row"><span>🪙 Dash Coins</span><b data-res-coins>0</b></div>
+        <div class="earn__row"><span>✨ XP</span><b data-res-xp>0</b></div>
+        <p class="earn__note" data-res-note></p>
+      </div>
+      <div class="newbadges" data-res-badges></div>
+      <div class="actions">
+        <button type="button" class="btn btn--go" data-again>Play again</button>
+        <button type="button" class="btn" data-go="home">Home</button>
+      </div>
+      <div class="review" data-review></div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section class="screen" data-screen="shop" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-go="home" aria-label="Back">←</button><h2>Themes</h2><span class="coins"><span aria-hidden="true">🪙</span><b data-coins>0</b></span></div>
+      <p class="muted">Spend Dash Coins on new looks. Coins come from every timed round.</p>
+      <div class="shop" data-shop></div>
+    </div>
+  </section>
+
+  <!-- Badges -->
+  <section class="screen" data-screen="badges" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-go="home" aria-label="Back">←</button><h2>Badges</h2></div>
+      <div class="badges" data-badges></div>
+    </div>
+  </section>
+
+  <!-- Bests -->
+  <section class="screen" data-screen="bests" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-go="home" aria-label="Back">←</button><h2>Personal bests</h2></div>
+      <div data-bests></div>
+    </div>
+  </section>
+</body>
+</html>
